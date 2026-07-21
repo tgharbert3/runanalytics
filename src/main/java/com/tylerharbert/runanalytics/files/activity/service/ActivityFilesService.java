@@ -16,10 +16,10 @@ public class ActivityFilesService {
 
 	public ActivityFiles save(ActivityFiles activityFile) {
 
-		if (activityFileRepository.existsByFileHash(activityFile.getFileHash())) {
-			System.err.println("File already exists");
-			throw new RuntimeException("File already exists");
-		}
+		// if (activityFileRepository.existsByFileHash(activityFile.getFileHash())) {
+		// System.err.println("File already exists");
+		// throw new RuntimeException("File already exists");
+		// }
 		return activityFileRepository.save(activityFile);
 	}
 }
