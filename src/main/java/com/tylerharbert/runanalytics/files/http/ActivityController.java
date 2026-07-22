@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.tylerharbert.runanalytics.files.FitActivityImporter;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class ActivityController {
@@ -16,17 +18,21 @@ public class ActivityController {
 		this.fitActivityImporter = fitActivityImporter;
 	}
 
-	@GetMapping("/test")
-	public String testController() {
-		System.out.print("Testing");
-		return "test";
+	@GetMapping("/")
+	public String home() {
+		return "index";
+	}
+
+	@GetMapping("/upload")
+	public String getUpload() {
+		return "upload";
 	}
 
 	@PostMapping("/upload")
 	public String handleFileUpload(@RequestParam("file") MultipartFile file) {
 
 		fitActivityImporter.processFile(file);
-		return "redirect:/test";
+		return "redirect:/";
 	}
 
 	@ExceptionHandler
